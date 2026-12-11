@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es-EC" prefix="og: https://ogp.me/ns#">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>José Alejandro Lozano Morales | Portafolio</title>
+  <meta name="description" content="Portafolio de José Alejandro Lozano Morales en Quevedo, Ecuador. Formación en Bachillerato en Ciencias, dominio de inglés y contacto institucional.">
+  <meta name="author" content="José Alejandro Lozano Morales">
+  <meta name="keywords" content="José Alejandro Lozano Morales, portafolio, hoja de vida, Bachiller en Ciencias, Quevedo, Ecuador">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_EC">
+  <meta property="og:title" content="José Alejandro Lozano Morales | Portafolio">
+  <meta property="og:description" content="Formación académica, idiomas y contacto institucional de José Alejandro Lozano Morales.">
+  <!-- Al publicar, añadir canonical, og:url, og:image y og:image:alt con la URL pública y la portada reales. -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="inicio">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="#inicio" aria-label="José Alejandro Lozano Morales, inicio">JL<span class="brand__dot">.</span></a>
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a class="site-nav__link" href="#perfil">Perfil</a>
+        <a class="site-nav__link" href="#multimedia">Multimedia</a>
+        <a class="site-nav__link site-nav__link--contact" href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+  <main id="contenido" tabindex="-1">
+    <section class="hero" aria-labelledby="titulo">
+      <div class="container hero__inner">
+        <div class="hero__intro">
+          <h1 class="hero__title" id="titulo">José Alejandro <span class="hero__surname">Lozano Morales</span></h1>
+          <p class="hero__role">Bachiller en Ciencias</p>
+          <p class="hero__location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Quevedo, Ecuador</p>
+          <a class="button" href="#perfil">Ver perfil <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+        </div>
+        <section class="carousel" aria-label="Galería principal">
+          <div id="diapositivas">
+            <div class="carousel__slide">
+              <div class="media-frame media-frame--wide">
+                <!-- Sustituir el marcador por una imagen de 2100 × 900 px con texto alternativo. -->
+                <div class="media-frame__placeholder"><i class="fa-regular fa-image" aria-hidden="true"></i><span>Imagen de portada</span></div>
+              </div>
+            </div>
+            <div class="carousel__slide" hidden>
+              <div class="media-frame media-frame--wide">
+                <!-- Segunda imagen panorámica de 2100 × 900 px. -->
+                <div class="media-frame__placeholder"><i class="fa-regular fa-image" aria-hidden="true"></i><span>Imagen de presentación</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="carousel__controls" hidden>
+            <button class="icon-button" type="button" data-step="-1" aria-label="Imagen anterior" aria-controls="diapositivas">‹</button>
+            <p class="carousel__status" role="status">Imagen 1 de 2</p>
+            <button class="icon-button" type="button" data-step="1" aria-label="Imagen siguiente" aria-controls="diapositivas">›</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="section container" id="perfil" aria-labelledby="perfil-titulo">
+      <div class="section__heading"><h2 id="perfil-titulo">Perfil académico</h2></div>
+      <div class="profile">
+        <article class="profile__card">
+          <h3 class="profile__title"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Formación</h3>
+          <div class="profile__credential">
+            <p class="profile__degree">Bachiller en Ciencias</p>
+            <time datetime="2022-01-28">28 de enero de 2022</time>
+          </div>
+        </article>
+        <article class="profile__card">
+          <h3 class="profile__title"><i class="fa-solid fa-language" aria-hidden="true"></i> Inglés</h3>
+          <dl class="language">
+            <div class="language__item"><dt>Escritura</dt><dd>75 %</dd></div>
+            <div class="language__item"><dt>Lectura</dt><dd>70 %</dd></div>
+            <div class="language__item"><dt>Habla</dt><dd>70 %</dd></div>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container" id="multimedia" aria-labelledby="multimedia-titulo">
+      <div class="section__heading"><h2 id="multimedia-titulo">Multimedia</h2></div>
+      <div class="gallery">
+        <figure class="gallery__figure">
+          <div class="media-frame media-frame--photo">
+            <!-- Fotografía de 1600 × 1200 px. Usar alt descriptivo y loading="lazy". -->
+            <div class="media-frame__placeholder"><i class="fa-regular fa-image" aria-hidden="true"></i><span>Espacio para fotografía</span></div>
+          </div>
+          <figcaption>Fotografía <span>4:3</span></figcaption>
+        </figure>
+        <figure class="gallery__figure gallery__figure--portrait">
+          <div class="media-frame media-frame--portrait">
+            <!-- Video de 1080 × 1920 px. Usar controles, playsinline, preload="none" y subtítulos. -->
+            <div class="media-frame__placeholder"><i class="fa-brands fa-tiktok" aria-hidden="true"></i><span>Espacio para video</span></div>
+          </div>
+          <figcaption>Video vertical <span>9:16</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section container" id="contacto" aria-labelledby="contacto-titulo">
+      <div class="contact">
+        <h2 id="contacto-titulo">Contacto</h2>
+        <address><a class="contact__link" href="mailto:jlozanom@uteq.edu.ec"><i class="fa-regular fa-envelope" aria-hidden="true"></i> jlozanom@uteq.edu.ec</a></address>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>© <span id="anio">2026</span> José Alejandro Lozano Morales</p>
+      <nav class="social" aria-label="Compartir el portafolio" hidden>
+        <a class="social__link" data-share="facebook"><i class="fa-brands fa-facebook" aria-hidden="true"></i> Facebook</a>
+        <a class="social__link" data-share="linkedin"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+      </nav>
+      <a class="site-footer__top" href="#inicio">Volver arriba <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
+    </div>
+  </footer>
+</body>
+</html>
