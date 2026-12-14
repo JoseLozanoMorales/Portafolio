@@ -125,7 +125,9 @@ a, button { -webkit-tap-highlight-color: transparent; }
   cursor: pointer;
 }
 .carousel__trigger:disabled { cursor: default; }
-.carousel__slide { display: block; }
+.carousel__trigger { position: relative; overflow: hidden; }
+.carousel__slide { display: block; width: 100%; }
+.carousel__slide--leaving { position: absolute; inset: 0; }
 
 .section { margin-block: clamp(1.8rem, 4.5vw, 3.25rem); scroll-margin-block-start: 1rem; }
 .section__heading { margin-bottom: 1rem; }

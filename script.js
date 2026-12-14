@@ -18,11 +18,43 @@ for (const carousel of document.querySelectorAll('.carousel')) {
     trigger.setAttribute('aria-label', `${action}. ${description}`);
   }
 
-  function advance() {
-    slides[current].hidden = true;
-    current = (current + 1) % slides.length;
-    slides[current].hidden = false;
+  async function advance() {
+    const outgoing = slides[current];
+
+    const next = (current + 1) % slides.length;
+    const incoming = slides[next];
+    const alreadySliding = slides.some(slide => slide.classList.contains('carousel__slide--leaving'));
+    if (alreadySliding) return;
+
+    current = next;
+    incoming.hidden = false;
     describeSlide();
+
+    if (reducedMotion.matches || !incoming.animate) {
+      outgoing.hidden = true;
+      return;
+    }
+
+    outgoing.classList.add('carousel__slide--leaving');
+    outgoing.setAttribute('aria-hidden', 'true');
+    const options = { duration: 320, easing: 'cubic-bezier(0.25, 0.7, 0.3, 1)' };
+    const exit = outgoing.animate([
+      { transform: 'translateX(0)' },
+      { transform: 'translateX(-100%)' },
+    ], { ...options, fill: 'forwards' });
+    const enter = incoming.animate([
+      { transform: 'translateX(100%)' },
+      { transform: 'translateX(0)' },
+    ], options);
+
+    try {
+      await Promise.all([exit.finished, enter.finished]);
+    } finally {
+      outgoing.hidden = true;
+      outgoing.classList.remove('carousel__slide--leaving');
+      outgoing.removeAttribute('aria-hidden');
+      exit.cancel();
+    }
   }
 
   function scheduleRotation() {
