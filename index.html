@@ -23,7 +23,7 @@
       <a class="brand" href="#inicio" aria-label="José Alejandro Lozano Morales, inicio">JL<span class="brand__dot">.</span></a>
       <nav class="site-nav" aria-label="Navegación principal">
         <a class="site-nav__link" href="#perfil">Perfil</a>
-        <a class="site-nav__link" href="#multimedia">Multimedia</a>
+        <a class="site-nav__link" href="#proyectos">Proyectos</a>
         <a class="site-nav__link site-nav__link--contact" href="#contacto">Contacto</a>
       </nav>
     </div>
@@ -31,33 +31,36 @@
   <main id="contenido" tabindex="-1">
     <section class="hero" aria-labelledby="titulo">
       <div class="container hero__inner">
+        <section class="carousel" aria-label="Fotos del avatar">
+          <button class="carousel__trigger" type="button" aria-label="Cambiar foto de perfil" disabled>
+                    <span class="carousel__slide">
+            <span class="media-frame media-frame--avatar">
+              <img src="assets/galerias/avatar-1.webp" width="313" height="720" alt="Avatar de José saludando" decoding="async">
+            </span>
+          </span>
+          <span class="carousel__slide" hidden>
+            <span class="media-frame media-frame--avatar">
+              <img src="assets/galerias/avatar-2.webp" width="394" height="720" alt="Avatar de José sonriendo con una pierna levantada" decoding="async" loading="lazy">
+            </span>
+          </span>
+          <span class="carousel__slide" hidden>
+            <span class="media-frame media-frame--avatar">
+              <img src="assets/galerias/avatar-3.webp" width="348" height="720" alt="Avatar de José en pose pensativa" decoding="async" loading="lazy">
+            </span>
+          </span>
+          <span class="carousel__slide" hidden>
+            <span class="media-frame media-frame--avatar">
+              <img src="assets/galerias/avatar-4.webp" width="436" height="720" alt="Avatar de José con un brazo extendido" decoding="async" loading="lazy">
+            </span>
+          </span>
+          </button>
+        </section>
         <div class="hero__intro">
           <h1 class="hero__title" id="titulo">José Alejandro <span class="hero__surname">Lozano Morales</span></h1>
           <p class="hero__role">Bachiller en Ciencias</p>
           <p class="hero__location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Quevedo, Ecuador</p>
           <a class="button" href="#perfil">Ver perfil <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
         </div>
-        <section class="carousel" aria-label="Galería principal">
-          <div id="diapositivas">
-            <div class="carousel__slide">
-              <div class="media-frame media-frame--wide">
-                <!-- Sustituir el marcador por una imagen de 2100 × 900 px con texto alternativo. -->
-                <div class="media-frame__placeholder"><i class="fa-regular fa-image" aria-hidden="true"></i><span>Imagen de portada</span></div>
-              </div>
-            </div>
-            <div class="carousel__slide" hidden>
-              <div class="media-frame media-frame--wide">
-                <!-- Segunda imagen panorámica de 2100 × 900 px. -->
-                <div class="media-frame__placeholder"><i class="fa-regular fa-image" aria-hidden="true"></i><span>Imagen de presentación</span></div>
-              </div>
-            </div>
-          </div>
-          <div class="carousel__controls" hidden>
-            <button class="icon-button" type="button" data-step="-1" aria-label="Imagen anterior" aria-controls="diapositivas">‹</button>
-            <p class="carousel__status" role="status">Imagen 1 de 2</p>
-            <button class="icon-button" type="button" data-step="1" aria-label="Imagen siguiente" aria-controls="diapositivas">›</button>
-          </div>
-        </section>
       </div>
     </section>
 
@@ -79,26 +82,92 @@
             <div class="language__item"><dt>Habla</dt><dd>70 %</dd></div>
           </dl>
         </article>
+        <article class="profile__card profile__card--document">
+          <h3 class="profile__title"><i class="fa-regular fa-file-code" aria-hidden="true"></i> Lenguajes de programación</h3>
+          <ul class="profile__languages">
+            <li>Java</li>
+            <li>C++</li>
+            <li>Python</li>
+          </ul>
+        </article>
+        <article class="profile__card profile__card--note">
+          <h3 class="profile__title"><i class="fa-regular fa-note-sticky" aria-hidden="true"></i> Intereses en programación</h3>
+          <ul class="profile__interests">
+            <li>Motores gráficos</li>
+            <li>Realidad virtual</li>
+            <li>Diseño de interfaces</li>
+          </ul>
+        </article>
       </div>
     </section>
 
-    <section class="section container" id="multimedia" aria-labelledby="multimedia-titulo">
-      <div class="section__heading"><h2 id="multimedia-titulo">Multimedia</h2></div>
-      <div class="gallery">
-        <figure class="gallery__figure">
-          <div class="media-frame media-frame--photo">
-            <!-- Fotografía de 1600 × 1200 px. Usar alt descriptivo y loading="lazy". -->
-            <div class="media-frame__placeholder"><i class="fa-regular fa-image" aria-hidden="true"></i><span>Espacio para fotografía</span></div>
-          </div>
-          <figcaption>Fotografía <span>4:3</span></figcaption>
-        </figure>
-        <figure class="gallery__figure gallery__figure--portrait">
-          <div class="media-frame media-frame--portrait">
-            <!-- Video de 1080 × 1920 px. Usar controles, playsinline, preload="none" y subtítulos. -->
-            <div class="media-frame__placeholder"><i class="fa-brands fa-tiktok" aria-hidden="true"></i><span>Espacio para video</span></div>
-          </div>
-          <figcaption>Video vertical <span>9:16</span></figcaption>
-        </figure>
+    <section class="section container" id="proyectos" aria-labelledby="proyectos-titulo">
+      <div class="section__heading"><h2 id="proyectos-titulo">Proyectos</h2></div>
+      <div class="projects">
+        <article class="projects__card">
+          <section class="carousel" aria-label="Capturas de Super-launcher">
+            <button class="carousel__trigger" type="button" aria-label="Cambiar capturas de super-launcher" disabled>
+                        <span class="carousel__slide">
+              <span class="media-frame media-frame--photo media-frame--capture">
+                <img src="assets/galerias/super-launcher-1.webp" width="907" height="678" alt="Biblioteca de juegos y barra de reproducción de Super-launcher" decoding="async" loading="lazy">
+              </span>
+            </span>
+            <span class="carousel__slide" hidden>
+              <span class="media-frame media-frame--photo media-frame--capture">
+                <img src="assets/galerias/super-launcher-2.webp" width="1159" height="672" alt="Biblioteca de juegos con el panel de reproducción abierto" decoding="async" loading="lazy">
+              </span>
+            </span>
+            </button>
+          </section>
+          <h3 class="projects__title">Super-launcher</h3>
+          <p class="projects__description">Launcher de escritorio para Windows, desarrollado con Electron y React. Guarda sus datos localmente con SQLite.</p>
+        </article>
+        <article class="projects__card">
+          <section class="carousel" aria-label="Capturas del Planificador">
+            <button class="carousel__trigger" type="button" aria-label="Cambiar capturas del planificador" disabled>
+                        <span class="carousel__slide">
+              <span class="media-frame media-frame--photo media-frame--capture">
+                <img src="assets/galerias/planificador-1.webp" width="913" height="804" alt="Vista mensual del calendario del Planificador" decoding="async" loading="lazy">
+              </span>
+            </span>
+            <span class="carousel__slide" hidden>
+              <span class="media-frame media-frame--photo media-frame--capture">
+                <img src="assets/galerias/planificador-2.webp" width="919" height="824" alt="Pizarra con herramientas de dibujo y una nota adhesiva" decoding="async" loading="lazy">
+              </span>
+            </span>
+            <span class="carousel__slide" hidden>
+              <span class="media-frame media-frame--photo media-frame--capture">
+                <img src="assets/galerias/planificador-3.webp" width="918" height="764" alt="Biblioteca de notas con buscador y filtros" decoding="async" loading="lazy">
+              </span>
+            </span>
+            </button>
+          </section>
+          <h3 class="projects__title">Planificador</h3>
+          <p class="projects__description">Aplicación web para organizar tareas, consultar el calendario y conectar ideas y notas en una pizarra.</p>
+        </article>
+        <article class="projects__card">
+          <section class="carousel" aria-label="Capturas de TiendaTech">
+            <button class="carousel__trigger" type="button" aria-label="Cambiar capturas de tiendatech" disabled>
+                        <span class="carousel__slide">
+              <span class="media-frame media-frame--photo media-frame--capture">
+                <img src="assets/galerias/tiendatech-1.webp" width="1254" height="886" alt="Portada de TiendaTech con acceso al armador de PC" decoding="async" loading="lazy">
+              </span>
+            </span>
+            <span class="carousel__slide" hidden>
+              <span class="media-frame media-frame--photo media-frame--capture">
+                <img src="assets/galerias/tiendatech-2.webp" width="1259" height="746" alt="Armador de PC con un diagrama de componentes y periféricos" decoding="async" loading="lazy">
+              </span>
+            </span>
+            <span class="carousel__slide" hidden>
+              <span class="media-frame media-frame--photo media-frame--capture">
+                <img src="assets/galerias/tiendatech-3.webp" width="1245" height="708" alt="Carrito de TiendaTech con productos y resumen de compra" decoding="async" loading="lazy">
+              </span>
+            </span>
+            </button>
+          </section>
+          <h3 class="projects__title">TiendaTech</h3>
+          <p class="projects__description">Plataforma de comercio electrónico con una web en React y una aplicación Android que comparten un backend a través de un API Gateway.</p>
+        </article>
       </div>
     </section>
 

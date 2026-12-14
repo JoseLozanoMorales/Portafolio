@@ -1,21 +1,55 @@
 const year = document.querySelector('#anio');
 year.textContent = new Date().getFullYear();
 
-const slides = [...document.querySelectorAll('.carousel__slide')];
-const controls = document.querySelector('.carousel__controls');
-const status = document.querySelector('.carousel__status');
-let currentSlide = 0;
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const rotationDelay = 10_000;
 
-controls.addEventListener('click', (event) => {
-  const button = event.target.closest('button[data-step]');
-  if (!button) return;
+for (const carousel of document.querySelectorAll('.carousel')) {
+  const trigger = carousel.querySelector('.carousel__trigger');
+  const slides = [...trigger.querySelectorAll('.carousel__slide')];
+  if (slides.length < 2) continue;
 
-  slides[currentSlide].hidden = true;
-  currentSlide = (currentSlide + Number(button.dataset.step) + slides.length) % slides.length;
-  slides[currentSlide].hidden = false;
-  status.textContent = `Imagen ${currentSlide + 1} de ${slides.length}`;
-});
-controls.hidden = false;
+  const action = trigger.getAttribute('aria-label');
+  let current = 0;
+  let timer;
+
+  function describeSlide() {
+    const description = slides[current].querySelector('img').alt;
+    trigger.setAttribute('aria-label', `${action}. ${description}`);
+  }
+
+  function advance() {
+    slides[current].hidden = true;
+    current = (current + 1) % slides.length;
+    slides[current].hidden = false;
+    describeSlide();
+  }
+
+  function scheduleRotation() {
+    clearTimeout(timer);
+    if (reducedMotion.matches || document.hidden ||
+        trigger.matches(':focus-visible') || trigger.matches(':hover')) return;
+
+    timer = setTimeout(() => {
+      advance();
+      scheduleRotation();
+    }, rotationDelay);
+  }
+
+  trigger.addEventListener('click', () => {
+    advance();
+    scheduleRotation();
+  });
+  for (const event of ['pointerenter', 'pointerleave', 'focus', 'blur']) {
+    trigger.addEventListener(event, scheduleRotation);
+  }
+  document.addEventListener('visibilitychange', scheduleRotation);
+  reducedMotion.addEventListener('change', scheduleRotation);
+
+  describeSlide();
+  trigger.disabled = false;
+  scheduleRotation();
+}
 
 // Compartir la dirección pública sin el fragmento ni parámetros de navegación.
 if (location.protocol === 'https:' || location.protocol === 'http:') {
